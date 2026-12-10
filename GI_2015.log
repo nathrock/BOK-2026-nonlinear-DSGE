@@ -1,0 +1,46 @@
+Starting Dynare (version 7.1).
+Calling Dynare with arguments: none
+Starting preprocessing of the model file ...
+Found 16 equation(s).
+Evaluating expressions...
+Computing static model derivatives (order 1).
+Normalizing the static model...
+Finding the optimal block decomposition of the static model...
+3 block(s) found:
+  2 recursive block(s) and 1 simultaneous block(s).
+  the largest simultaneous block has 12 equation(s)
+                                 and 12 feedback variable(s).
+Computing dynamic model derivatives (order 2).
+Normalizing the dynamic model...
+Finding the optimal block decomposition of the dynamic model...
+3 block(s) found:
+  2 recursive block(s) and 1 simultaneous block(s).
+  the largest simultaneous block has 12 equation(s)
+                                 and 9 feedback variable(s).
+Preprocessing completed.
+Preprocessing time: 0h00m00s.
+[Warning: Some of the parameters have no value (PSI) when using steady. If these parameters
+are not initialized in a steadystate file or a steady_state_model-block, Dynare may not be
+able to solve the model. Note that simul, perfect_foresight_setup, and
+perfect_foresight_solver do not automatically call the steady state file.] 
+
+STEADY-STATE RESULTS:
+
+bet      		 0.994
+c        		 0.8
+y        		 1
+l        		 1.01005
+w        		 0.828838
+mc       		 0.828838
+r        		 1.01107
+g        		 0.2
+pie      		 1.005
+pie_star 		 1.05292
+x1       		 13.2446
+x2       		 15.8935
+v        		 1.01005
+pie_an   		 0
+r_an     		 4.42656
+yhat     		 0
+Total computing time : 0h00m00s
+Note: warning(s) encountered in MATLAB/Octave code

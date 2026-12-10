@@ -1,0 +1,47 @@
+function [y, T, residual, g1] = static_8(y, x, params, sparse_rowval, sparse_colval, sparse_colptr, T)
+residual=NaN(8, 1);
+  T(1)=exp(y(7));
+  T(2)=exp(y(12));
+  residual(1)=(T(1))-(T(2)+(1-params(10))*T(1));
+  T(3)=exp(y(8));
+  T(4)=exp(y(13));
+  residual(2)=(T(4))-(T(3));
+  T(5)=exp(y(11));
+  T(6)=exp(y(10));
+  T(7)=T(6)*exp(y(5));
+  T(8)=T(7)^(1-params(11));
+  T(9)=T(1)^params(11);
+  residual(3)=(T(5))-(T(8)*T(9));
+  residual(4)=(T(3)/(1+y(14)))-(T(3)*params(14)+T(3)*params(15)*(y(6)-params(18)));
+  residual(5)=(params(14)*((1-params(10))*T(4)+T(3)*params(11)*T(5)/T(1))-T(4))-(0);
+  residual(6)=(params(19)*T(6)^params(20))-(T(3)*T(5)*(1-params(11))/T(6));
+  T(10)=exp(y(9));
+  residual(7)=(T(5)-T(10)-T(2))-(y(6)-y(6)/(1+y(14))+params(15)/2*(y(6)-params(18))^2);
+  residual(8)=(T(10)^(-params(12)))-(T(3));
+if nargout > 3
+    g1_v = NaN(22, 1);
+g1_v(1)=(-T(2));
+g1_v(2)=(-T(2));
+g1_v(3)=T(4);
+g1_v(4)=params(14)*(1-params(10))*T(4)-T(4);
+g1_v(5)=T(1)-(1-params(10))*T(1);
+g1_v(6)=(-(T(8)*T(1)*getPowerDeriv(T(1),params(11),1)));
+g1_v(7)=params(14)*T(3)*(-(params(11)*T(5)*T(1)))/(T(1)*T(1));
+g1_v(8)=(-(T(3)*params(15)));
+g1_v(9)=(-(1-1/(1+y(14))+params(15)/2*2*(y(6)-params(18))));
+g1_v(10)=(-T(3));
+g1_v(11)=T(3)/(1+y(14))-(T(3)*params(14)+T(3)*params(15)*(y(6)-params(18)));
+g1_v(12)=params(14)*T(3)*params(11)*T(5)/T(1);
+g1_v(13)=(-(T(3)*T(5)*(1-params(11))/T(6)));
+g1_v(14)=(-T(3));
+g1_v(15)=(-(T(9)*T(7)*getPowerDeriv(T(7),1-params(11),1)));
+g1_v(16)=params(19)*T(6)*getPowerDeriv(T(6),params(20),1)-T(3)*(-(T(6)*T(5)*(1-params(11))))/(T(6)*T(6));
+g1_v(17)=T(5);
+g1_v(18)=params(14)*T(3)*params(11)*T(5)/T(1);
+g1_v(19)=(-(T(3)*T(5)*(1-params(11))/T(6)));
+g1_v(20)=T(5);
+g1_v(21)=(-T(10));
+g1_v(22)=T(10)*getPowerDeriv(T(10),(-params(12)),1);
+    g1 = sparse(sparse_rowval, sparse_colval, g1_v, 8, 8);
+end
+end

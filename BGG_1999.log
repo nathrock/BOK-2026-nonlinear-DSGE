@@ -1,0 +1,41 @@
+Starting Dynare (version 7.1).
+Calling Dynare with arguments: none
+Starting preprocessing of the model file ...
+Found 16 equation(s).
+Evaluating expressions...
+Computing static model derivatives (order 1).
+Normalizing the static model...
+Finding the optimal block decomposition of the static model...
+4 block(s) found:
+  3 recursive block(s) and 1 simultaneous block(s).
+  the largest simultaneous block has 13 equation(s)
+                                 and 13 feedback variable(s).
+Computing dynamic model derivatives (order 2).
+Normalizing the dynamic model...
+Finding the optimal block decomposition of the dynamic model...
+3 block(s) found:
+  2 recursive block(s) and 1 simultaneous block(s).
+  the largest simultaneous block has 14 equation(s)
+                                 and 11 feedback variable(s).
+Preprocessing completed.
+Preprocessing time: 0h00m00s.
+
+STEADY-STATE RESULTS:
+
+C        		 1.27626
+L        		 0.443544
+w        		 2.29355
+Y        		 1.58952
+K        		 15.3723
+Rk       		 1.01722
+Q        		 1
+I        		 0.307446
+B        		 -7.00519
+R        		 1.0101
+omegabar 		 0.452908
+EFP      		 0.00082936
+G        		 0.000395291
+F        		 0.000931889
+N        		 8.36713
+walras   		 -1.70136e-10
+Total computing time : 0h00m01s

@@ -1,0 +1,59 @@
+function [T_order, T] = dynamic_g1_tt(y, x, params, steady_state, T_order, T)
+if T_order >= 1
+    return
+end
+[T_order, T] = DRT_2018_comment.dynamic_resid_tt(y, x, params, steady_state, T_order, T);
+T_order = 1;
+if size(T, 1) < 84
+    T = [T; NaN(84 - size(T, 1), 1)];
+end
+T(36) = (-((1-y(28)*params(2))*(-params(2))))/((1-params(2)*y(1))*(1-params(2)*y(1)));
+T(37) = params(2)*(1-y(28)*params(2))/(1-params(2)*y(1))+params(2)*y(1)*T(36);
+T(38) = T(19)*T(37);
+T(39) = T(8)*params(24)*(-params(2))+params(2)*T(10);
+T(40) = getPowerDeriv(params(24)*(1-y(28)*params(2))*T(8)+y(28)*params(2)*T(10),T(11),1);
+T(41) = params(2)*y(1)*(-params(2))/(1-params(2)*y(1));
+T(42) = T(19)*T(41);
+T(43) = getPowerDeriv(y(2),params(6),1);
+T(44) = T(16)*T(43);
+T(45) = (-(T(6)*T(44)));
+T(46) = T(45)/(T(17)*T(17));
+T(47) = getPowerDeriv(T(18),T(7),1);
+T(48) = T(46)*T(47);
+T(49) = 1/y(29);
+T(50) = getPowerDeriv(y(29),params(6),1);
+T(51) = T(5)*T(50);
+T(52) = getPowerDeriv(T(6),T(7),1);
+T(53) = params(24)*(1-y(28)*params(2))*T(51)*T(52);
+T(54) = T(51)/T(17);
+T(55) = (-y(2))/(y(29)*y(29));
+T(56) = (-(1/y(40)));
+T(57) = (-T(21))/(y(8)*y(8));
+T(58) = getPowerDeriv(T(22),1-T(9),1);
+T(59) = T(57)*T(58);
+T(60) = getPowerDeriv(y(35),T(9),1);
+T(61) = 1/y(10);
+T(62) = 2*(y(36)/y(10)-params(3));
+T(63) = 1/y(37);
+T(64) = getPowerDeriv(y(48)*y(10),params(1),1);
+T(65) = (-y(36))/(y(10)*y(10));
+T(66) = (-y(63))/(y(37)*y(37));
+T(67) = (-(getPowerDeriv(1-y(12),1-params(6),1)));
+T(68) = (-(T(6)*T(15)*T(67)))/(T(17)*T(17));
+T(69) = T(47)*T(68);
+T(70) = getPowerDeriv(y(54)*y(39),1-params(1),1);
+T(71) = (-(getPowerDeriv(1-y(39),1-params(6),1)));
+T(72) = T(4)*T(71);
+T(73) = T(72)/T(17);
+T(74) = T(47)*T(73);
+T(75) = T(20)*T(14)*T(74);
+T(76) = 1/params(38);
+T(77) = getPowerDeriv(y(68),(-1),1);
+T(78) = getPowerDeriv(y(50),1-params(9),1);
+T(79) = T(78)/y(8);
+T(80) = T(58)*T(79);
+T(81) = (-y(53))/(y(26)*y(26));
+T(82) = 1/y(26);
+T(83) = (-y(80))/(y(53)*y(53));
+T(84) = 1/y(53);
+end

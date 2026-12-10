@@ -1,0 +1,208 @@
+Starting Dynare (version 7.1).
+Calling Dynare with arguments: none
+Starting preprocessing of the model file ...
+Found 35 equation(s).
+Evaluating expressions...
+Computing static model derivatives (order 1).
+Normalizing the static model...
+Finding the optimal block decomposition of the static model...
+5 block(s) found:
+  4 recursive block(s) and 1 simultaneous block(s).
+  the largest simultaneous block has 24 equation(s)
+                                 and 24 feedback variable(s).
+Computing dynamic model derivatives (order 1).
+Normalizing the dynamic model...
+Finding the optimal block decomposition of the dynamic model...
+5 block(s) found:
+  4 recursive block(s) and 1 simultaneous block(s).
+  the largest simultaneous block has 24 equation(s)
+                                 and 18 feedback variable(s).
+Preprocessing completed.
+Preprocessing time: 0h00m00s.
+
+STEADY-STATE RESULTS:
+
+C                 		 0.396977
+Ce                		 0.0772114
+L                 		 0.25
+w                 		 2.09936
+We                		 0.00820064
+Y                 		 0.820064
+K                 		 7.15749
+Rk                		 1.0151
+Q                 		 1
+I                 		 0.178937
+R                 		 1.0101
+omegabar          		 0.498252
+F                 		 0.00758588
+G                 		 0.00346753
+Gamma             		 0.49794
+Gamma_prime       		 0.992414
+G_prime           		 0.0769912
+lambda            		 1.00909
+N                 		 3.57874
+D                 		 3.57874
+V                 		 3.64775
+A                 		 1
+sigma             		 0.271694
+Gov               		 0.164013
+AC                		 0
+rentK             		 0
+MC                		 0.00292556
+EFP               		 0.000817482
+Z                 		 1.01155
+loan_spread       		 0.00145121
+capital_spread    		 0.005
+premium           		 1.00495
+monitoring_spread 		 0.000817482
+default_annual    		 0.03
+leverage          		 0.5
+
+
+Residuals of the static equations:
+Equation number  1: 1                 :       0.000000
+Equation number  2: w                 :       0.000000
+Equation number  3: Y                 :       0.000000
+Equation number  4: 4                 :       0.000000
+Equation number  5: We                :       0.000000
+Equation number  6: K                 :       0.000000
+Equation number  7: AC                :       0.000000
+Equation number  8: Q                 :       0.000000
+Equation number  9: rentK             :       0.000000
+Equation number 10: Rk                :       0.000000
+Equation number 11: F                 :       0.000000
+Equation number 12: G                 :       0.000000
+Equation number 13: Gamma             :       0.000000
+Equation number 14: Gamma_prime       :       0.000000
+Equation number 15: G_prime           :       0.000000
+Equation number 16: lambda            :       0.000000
+Equation number 17: D                 :       0.000000
+Equation number 18: 18                :       0.000000
+Equation number 19: 19                :       0.000000
+Equation number 20: MC                :       0.000000
+Equation number 21: V                 :       0.000000
+Equation number 22: N                 :       0.000000
+Equation number 23: Ce                :       0.000000
+Equation number 24: 24                :       0.000000
+Equation number 25: 25                :       0.000000
+Equation number 26: 26                :       0.000000
+Equation number 27: 27                :       0.000000
+Equation number 28: Z                 :       0.000000
+Equation number 29: loan_spread       :       0.000000
+Equation number 30: monitoring_spread :       0.000000
+Equation number 31: EFP               :       0.000000
+Equation number 32: capital_spread    :       0.000000
+Equation number 33: premium           :       0.000000
+Equation number 34: default_annual    :       0.000000
+Equation number 35: leverage          :       0.000000
+
+
+
+EIGENVALUES:
+         Modulus             Real        Imaginary
+       6.085e-17       -6.085e-17                0
+       2.276e-16        2.276e-16                0
+             0.9              0.9                0
+          0.9374           0.9374                0
+            0.95             0.95                0
+            0.95             0.95                0
+          0.9724           0.9724                0
+           1.064            1.064                0
+       3.151e+15       -3.151e+15                0
+       1.394e+17       -1.394e+17                0
+       1.356e+18       -1.356e+18                0
+       1.826e+18        1.826e+18                0
+
+There are 5 eigenvalue(s) larger than 1 in modulus for 5 forward-looking variable(s).
+The order and rank conditions are verified.
+
+
+================================================================================
+MODEL_DIAGNOSTICS: Singularity in Static Jacobian
+================================================================================
+The Jacobian of the static model is singular.
+There are 1 collinear relationship(s) between the variables and the equations.
+
+--- Static Jacobian: Collinear variables (relation 1 of 1) ---
+    C, Ce, L, w, We, Y, K, I, N, D
+    V, Gov, MC
+
+--- Static Jacobian: Collinear equations (relation 1 of 1) ---
+    Equation 27: 27
+
+MODEL_DIAGNOSTICS:  The presence of a singularity problem typically indicates that there is one
+MODEL_DIAGNOSTICS:  redundant equation entered in the model block, while another non-redundant equation
+MODEL_DIAGNOSTICS:  is missing. The problem often derives from Walras Law.
+
+MODEL SUMMARY
+
+  Number of variables:         35
+  Number of stochastic shocks: 3
+  Number of state variables:   7
+  Number of jumpers:           5
+  Number of static variables:  23
+
+
+MATRIX OF COVARIANCE OF EXOGENOUS SHOCKS
+Variables        eps_A  eps_sigma    eps_Gov
+eps_A         0.000000   0.000000   0.000000
+eps_sigma     0.000000   0.002500   0.000000
+eps_Gov       0.000000   0.000000   0.000000
+
+POLICY AND TRANSITION FUNCTIONS
+                               sigma  capital_spread               I               Q               N               Y
+Constant                    0.271694        0.005000        0.178937        1.000000        3.578743        0.820064
+K(-1)                              0        0.009451       -0.043288       -0.095408       -0.712980       -0.006740
+Q(-1)                              0        0.102400       -0.413168       -0.577253      -11.335484       -0.377140
+R(-1)                              0        0.050688       -0.204518       -0.285740       -5.611065       -0.186684
+N(-1)                              0       -0.014307        0.057725        0.080650        1.583724        0.052692
+A(-1)                              0       -0.027279        0.483050        0.674888        5.062821        0.890067
+sigma(-1)                   0.900000        0.105481       -0.220389       -0.307914       -2.286361       -0.118445
+Gov(-1)                            0       -0.002993        0.012848        0.017950        0.351269        0.635560
+eps_A                              0       -0.028715        0.508474        0.710408        5.329285        0.936912
+eps_sigma                   0.271694        0.030972       -0.054879       -0.076673       -0.554369       -0.042334
+eps_Gov                            0       -0.000517        0.002218        0.003099        0.060645        0.109726
+
+
+THEORETICAL MOMENTS
+VARIABLE               MEAN  STD. DEV.   VARIANCE
+sigma                0.2717     0.0312     0.0010
+capital_spread       0.0050     0.0030     0.0000
+I                    0.1789     0.0057     0.0000
+Q                    1.0000     0.0078     0.0001
+N                    3.5787     0.1001     0.0100
+Y                    0.8201     0.0041     0.0000
+
+
+
+VARIANCE DECOMPOSITION (in percent)
+                      eps_A  eps_sigma    eps_Gov
+sigma                  0.00     100.00       0.00
+capital_spread         0.00     100.00       0.00
+I                      0.00     100.00       0.00
+Q                      0.00     100.00       0.00
+N                      0.00     100.00       0.00
+Y                      0.00     100.00       0.00
+
+
+
+MATRIX OF CORRELATIONS
+Variables                  sigma  capital_spread               I               Q               N               Y
+sigma                     1.0000          0.9494         -0.7383         -0.6125         -0.0348         -0.5738
+capital_spread            0.9494          1.0000         -0.9118         -0.8206         -0.3438         -0.7874
+I                        -0.7383         -0.9118          1.0000          0.9717          0.6882          0.9313
+Q                        -0.6125         -0.8206          0.9717          1.0000          0.7482          0.8832
+N                        -0.0348         -0.3438          0.6882          0.7482          1.0000          0.8182
+Y                        -0.5738         -0.7874          0.9313          0.8832          0.8182          1.0000
+
+
+
+COEFFICIENTS OF AUTOCORRELATION
+Order                  1       2       3       4       5
+sigma             0.9000  0.8100  0.7290  0.6561  0.5905
+capital_spread    0.8599  0.7358  0.6264  0.5302  0.4456
+I                 0.8696  0.7240  0.5966  0.4855  0.3887
+Q                 0.8622  0.7088  0.5752  0.4592  0.3587
+N                 0.9521  0.9016  0.8542  0.8099  0.7682
+Y                 0.8421  0.7560  0.6786  0.6090  0.5465
+Total computing time : 0h00m13s

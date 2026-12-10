@@ -1,0 +1,90 @@
+Starting Dynare (version 7.1).
+Calling Dynare with arguments: none
+Starting preprocessing of the model file ...
+Found 21 equation(s).
+Evaluating expressions...
+Computing static model derivatives (order 1).
+Normalizing the static model...
+Finding the optimal block decomposition of the static model...
+7 block(s) found:
+  6 recursive block(s) and 1 simultaneous block(s).
+  the largest simultaneous block has 14 equation(s)
+                                 and 14 feedback variable(s).
+Computing dynamic model derivatives (order 3).
+Normalizing the dynamic model...
+Finding the optimal block decomposition of the dynamic model...
+6 block(s) found:
+  5 recursive block(s) and 1 simultaneous block(s).
+  the largest simultaneous block has 16 equation(s)
+                                 and 16 feedback variable(s).
+Preprocessing completed.
+Preprocessing time: 0h00m00s.
+
+STEADY-STATE RESULTS:
+
+n        		 0.943135
+theta    		 1.26866
+M        		 0.0309348
+m        		 0.0309348
+f        		 0.419377
+q        		 0.330567
+c        		 6.64719
+y        		 9.95215
+v        		 0.0935811
+u        		 0.0568653
+us       		 0.0737637
+w        		 6.32542
+wf       		 6.44951
+x        		 0.998331
+sigma_a  		 0.0104578
+a        		 1
+mu       		 0.30591
+lambda_v 		 0
+i        		 3.19342
+k        		 404.231
+rk       		 0.00957224
+
+
+Residuals of the static equations:
+Equation number  1: Eq. (3.1), Vacancies                     :       0.000000
+Equation number  2: Eq. (3.2), Vacancy constraint multiplier :       0.000000
+Equation number  3: Eq. (3.3), Employment dynamics           :       0.000000
+Equation number  4: Eq. (3.4), Unemployment                  :       0.000000
+Equation number  5: Eq. (3.5), Searching workers             :       0.000000
+Equation number  6: Eq. (3.6), Labor market tightness        :       0.000000
+Equation number  7: Eq. (3.7), Matching function             :       0.000000
+Equation number  8: Eq. (3.8), Actual matches                :       0.000000
+Equation number  9: Eq. (3.9), Job filling probability       :       0.000000
+Equation number 10: Eq. (3.10), Job finding probability      :       0.000000
+Equation number 11: Eq. (3.11), Nash wage                    :       0.000000
+Equation number 12: Eq. (3.12), Vacancy creation             :       0.000000
+Equation number 13: Eq. (3.13), Production function          :       0.000000
+Equation number 14: Eq. (3.14), Resource constraint          :       0.000000
+Equation number 15: Eq. (3.15), Stochastic discount factor   :       0.000000
+Equation number 16: Eq. (3.16), Investment Euler equation    :       0.000000
+Equation number 17: Eq. (3.17), Capital accumulation         :       0.000000
+Equation number 18: Eq. (3.18), Rental rate of capital       :       0.000000
+Equation number 19: Eq. (3.19), Marginal product of labor    :       0.000000
+Equation number 20: TFP process                              :       0.000000
+Equation number 21: TFP stochastic volatility                :       0.000000
+
+
+
+EIGENVALUES:
+         Modulus             Real        Imaginary
+       1.005e-13       -1.005e-13                0
+       1.005e-13        1.005e-13                0
+          0.5399           0.5399                0
+          0.9239           0.9239                0
+          0.9438           0.9438                0
+          0.9942           0.9942                0
+           1.009            1.009                0
+            1.23             1.23                0
+       1.665e+14       -1.665e+14                0
+       1.127e+16       -1.127e+16                0
+       8.929e+16        8.929e+16                0
+
+There are 5 eigenvalue(s) larger than 1 in modulus for 5 forward-looking variable(s).
+The order and rank conditions are verified.
+
+Total computing time : 0h00m01s

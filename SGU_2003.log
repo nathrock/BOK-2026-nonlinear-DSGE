@@ -1,0 +1,74 @@
+Starting Dynare (version 7.1).
+Calling Dynare with arguments: none
+Starting preprocessing of the model file ...
+Found 13 equation(s).
+Evaluating expressions...
+Computing static model derivatives (order 1).
+Normalizing the static model...
+Finding the optimal block decomposition of the static model...
+4 block(s) found:
+  3 recursive block(s) and 1 simultaneous block(s).
+  the largest simultaneous block has 9 equation(s)
+                                 and 9 feedback variable(s).
+Computing dynamic model derivatives (order 2).
+Normalizing the dynamic model...
+Finding the optimal block decomposition of the dynamic model...
+3 block(s) found:
+  2 recursive block(s) and 1 simultaneous block(s).
+  the largest simultaneous block has 9 equation(s)
+                                 and 9 feedback variable(s).
+Preprocessing completed.
+Preprocessing time: 0h00m00s.
+
+
+Residuals of the static equations:
+Equation number  1: Eq. (4), Evolution of debt                          :       0.000000
+Equation number  2: Eq. (5), Production function                        :       0.000000
+Equation number  3: Eq. (6), Law of motion for capital                  :       0.000000
+Equation number  4: Eq. (24), Euler equation                            :       0.000000
+Equation number  5: Eq. (25), Definition marginal utility               :       0.000000
+Equation number  6: Eq. (26), Labor FOC                                 :       0.000000
+Equation number  7: Eq. (27), Investment FOC                            :       0.000000
+Equation number  8: Eq. (14), Law of motion for TFP                     :       0.000000
+Equation number  9: Eq. (23), country interest rate                     :       0.000000
+Equation number 10: p. 171 below Eq. (28), definition risk premia       :       0.000000
+Equation number 11: p. 169, Definition of trade balance to output ratio :       0.000000
+Equation number 12: ca_y                                                :       0.000000
+Equation number 13: Definition felicity function                        :       0.000000
+
+
+
+EIGENVALUES:
+         Modulus             Real        Imaginary
+       1.476e-16       -1.476e-16                0
+          0.0529           0.0529                0
+            0.42             0.42                0
+          0.9642           0.9642                0
+           1.091            1.091                0
+           29.76            29.76                0
+       9.683e+15       -9.683e+15                0
+
+There are 3 eigenvalue(s) larger than 1 in modulus for 3 forward-looking variable(s).
+The order and rank conditions are verified.
+
+[Warning: Some of the parameters have no value (beta) when using steady. If these parameters are not initialized
+in a steadystate file or a steady_state_model-block, Dynare may not be able to solve the model. Note that
+simul, perfect_foresight_setup, and perfect_foresight_solver do not automatically call the steady state file.] 
+
+STEADY-STATE RESULTS:
+
+c           		 1.11695
+h           		 1.00742
+y           		 1.48649
+i           		 0.339769
+k           		 3.39769
+a           		 1
+lambda      		 5.60908
+util        		 -1.36835
+d           		 0.7442
+tb_y        		 0.0200257
+ca_y        		 0
+r           		 0.04
+riskpremium 		 0
+Total computing time : 0h00m00s
+Note: warning(s) encountered in MATLAB/Octave code
