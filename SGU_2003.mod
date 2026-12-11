@@ -39,13 +39,21 @@
  */
 
 /*
-* Dec 2026: This was modified by Nathaniel A. Throckmorton (nat@wm.edu) to 
-*   1) only consider Model 2
-*   2) remove "Report results from Table 3"
-*   3) do both first and third order approximations
-*   4) remove exponential functions for variables in the model block and log in steady state block
-*   5) Add parameter eta to control curvature of debt-elastic interest rate premium function
-*/
+ * Dec 2026: This was modified by Nathaniel A. Throckmorton (nat@wm.edu) to *   1)  *   1) Retain only Model 2 (debt-elastic interest rate premium).
+ *   2) Express endogenous variables in levels rather than logs.
+ *   3) Add parameter eta to control the curvature of the debt-elastic
+ *      interest rate premium function.
+ *   4) Add a macroprocessor switch between the original Canadian
+ *      calibration and an alternative Korean calibration.
+ *   5) Calibrate d_bar, psi_2, and eta using Korean data on net foreign
+ *      debt and interest rate spreads.
+ *   6) Remove the reporting of results from Table 3.
+ *   7) Compute both first- and second-order approximations, using
+ *      pruning for the second-order approximation.
+ *   8) Store the decision rules and simulation options for each
+ *      approximation for external computation of policy functions
+ *      and impulse responses.
+ */
 
 var  c h y i k a lambda ${\lambda}$ util;  
 varexo e;                                    
