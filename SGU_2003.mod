@@ -67,18 +67,47 @@ gamma  = 2; %risk aversion
 omega  = 1.455; %Frisch-elasticity parameter
 alpha  = 0.32; %capital share
 phi    = 0.028; %capital adjustment cost parameter
-r_bar    = 0.04; %world interest rate		
+r_bar  = 0.04; %world interest rate		
 delta  = 0.1; %depreciation rate
 rho    = 0.42; %autocorrelation TFP 
 sigma_tfp = 0.0129; %standard deviation TFP
 
-%Table 2
-%psi_2    = 0.000742;
-psi_2    = 0.742;
-d_bar  = 0.7442;
+// Default calibration if not specified
+@#ifndef CALIBRATION
+    @#define CALIBRATION = "Canada"
+@#endif
 
-% Curvature of debt-elastic interest rate premium function
-eta = 0.5;
+@#if CALIBRATION == "Canada"
+
+    // SGU 2003, Table 2
+    psi_2 = 0.000742;
+    d_bar = 0.7442;
+    eta   = 1;
+
+@#elseif CALIBRATION == "Korea"
+    // BOK mini-course example (annual calibration)
+
+    // Analytical steady-state output
+    kyss = alpha/(r_bar+delta);
+    yhss = kyss^(alpha/(1-alpha));
+    hss  = ((1-alpha)*yhss)^(1/(omega-1));
+    yss  = yhss*hss;
+
+    // Data and NLS estimates
+    mean_debt = -0.1963;
+    phi_hat   = 4.5305;
+    gamma_hat = 3.1044;
+
+    // Convert empirical estimates to annual DSGE units
+    d_bar = yss*mean_debt;
+    psi_2 = phi_hat/(100*yss)*exp(gamma_hat*mean_debt);
+    eta   = gamma_hat/yss;
+
+@#else
+
+    @#error "Invalid calibration. Choose Canada or Korea."
+
+@#endif
 
 var d, tb_y, ca_y, r, riskpremium;
 parameters beta ${\beta}$;

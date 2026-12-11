@@ -1,5 +1,5 @@
 Starting Dynare (version 7.1).
-Calling Dynare with arguments: none
+Calling Dynare with arguments: -DCALIBRATION="Korea" noclearall
 Starting preprocessing of the model file ...
 Found 13 equation(s).
 Evaluating expressions...
@@ -40,33 +40,35 @@ Equation number 13: Definition felicity function                        :       
 
 EIGENVALUES:
          Modulus             Real        Imaginary
-       1.476e-16       -1.476e-16                0
-          0.0529           0.0529                0
+       8.176e-19       -8.176e-19                0
+          0.3634           0.3634                0
             0.42             0.42                0
-          0.9642           0.9642                0
-           1.091            1.091                0
-           29.76            29.76                0
-       9.683e+15       -9.683e+15                0
+          0.9725           0.9725                0
+           1.067            1.067                0
+           2.855            2.855                0
+       2.563e+16       -2.563e+16                0
 
 There are 3 eigenvalue(s) larger than 1 in modulus for 3 forward-looking variable(s).
 The order and rank conditions are verified.
 
-[Warning: Some of the parameters have no value (beta) when using steady. If these parameters are not initialized
-in a steadystate file or a steady_state_model-block, Dynare may not be able to solve the model. Note that
-simul, perfect_foresight_setup, and perfect_foresight_solver do not automatically call the steady state file.] 
+[Warning: Some of the parameters have no value (beta) when using steady. If
+these parameters are not initialized in a steadystate file or a
+steady_state_model-block, Dynare may not be able to solve the model. Note
+that simul, perfect_foresight_setup, and perfect_foresight_solver do not
+automatically call the steady state file.] 
 
 STEADY-STATE RESULTS:
 
-c           		 1.11695
+c           		 1.15839
 h           		 1.00742
 y           		 1.48649
 i           		 0.339769
 k           		 3.39769
 a           		 1
-lambda      		 5.60908
-util        		 -1.36835
-d           		 0.7442
-tb_y        		 0.0200257
+lambda      		 4.65128
+util        		 -1.15668
+d           		 -0.291797
+tb_y        		 -0.007852
 ca_y        		 0
 r           		 0.04
 riskpremium 		 0

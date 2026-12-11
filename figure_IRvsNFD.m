@@ -10,21 +10,26 @@ data = data(data.Time >= datetime(2010,1,1),:);
 debt = data.("KOR Net Foreign Debt to GDP");
 spread = data.("Interest Rate Spread");
 
-%% Scatter plot
-figure('Color','w')
-h(1) = scatter(100*debt,spread,40,year(data.Time),'filled');
-colormap(turbo)
-cb = colorbar;
-cb.Label.String = 'Year';
+% Mean Debt
+mean_debt = mean(debt,'omitnan');
+fprintf('Mean Net Foreign Debt to GDP (2010Q1-2026Q2): %.4f\n',mean_debt);
 
-xlabel('Net Foreign Debt to GDP (%)')
-ylabel('Interest Rate Spread (pp)')
-title('Korea: 2000–Present')
-xline(0,'k:')
-yline(0,'k:')
-grid on
-box on
-set(gca,'FontSize',12)
+% Debt in 2026Q1   
+debt_2026Q1 = debt(data.Time == datetime(2026,1,1));
+fprintf('Net Foreign Debt to GDP in 2026Q1: %.4f\n',debt_2026Q1);
+
+
+%% Scatter plot
+
+fig = figure('Color','w','Units','inches', ...
+    'Position',[1,1,6,2.5]);
+
+ax = axes(fig);
+hold(ax,'on')
+
+% Scatter plot
+h(1) = scatter(100*debt,spread,25,year(data.Time),'filled');
+colormap(turbo)
 
 % Estimate exponential relationship
 fun = @(b,d) b(1) + b(2)*(exp(b(3)*d)-1);
@@ -36,12 +41,51 @@ dgrid = linspace(min(debt),max(debt),500)';
 spreadfit = fun(bhat,dgrid);
 
 % Plot exponential best fit
-hold on
-h(2) = plot(100*dgrid,spreadfit,'r-','LineWidth',2);
-legend(h,{'Data','Exponential fit'},'Location','northwest')
+h(2) = plot(100*dgrid,spreadfit,'r-','LineWidth',1.75);
 
-% Save figure as pdf
-exportgraphics(gcf,'figures/IRvsNFD.pdf', ...
+% Reference lines
+xline(0,'k:','LineWidth',0.75,'HandleVisibility','off');
+yline(0,'k:','LineWidth',0.75,'HandleVisibility','off');
+
+% Axes formatting
+set(ax,'FontSize',10, ...
+    'FontName','Helvetica', ...
+    'LineWidth',0.75, ...
+    'TickDir','out', ...
+    'TickLength',[0.015,0.015], ...
+    'GridAlpha',0.15, ...
+    'Layer','top');
+
+xlabel('Net Foreign Debt to GDP (%)','FontSize',11)
+ylabel('Interest Rate Spread (pp)','FontSize',11)
+
+grid on
+box on
+
+% Legend
+lgd = legend(h,{'Data','Exponential fit'}, ...
+    'Location','northwest', ...
+    'FontSize',9, ...
+    'Box','off');
+lgd.ItemTokenSize = [18,10];
+
+% Colorbar
+cb = colorbar;
+cb.FontSize = 9;
+cb.LineWidth = 0.75;
+% cb.Label.String = 'Year';
+cb.Label.FontSize = 10;
+cb.Ticks = 2010:5:2025;
+
+% Adjust spacing (normalized figure coordinates)
+ax.Units = 'normalized';
+cb.Units = 'normalized';
+
+% ax.Position = [0.13,0.19,0.6,0.76];
+% cb.Position = [0.85,0.19,0.025,0.76];
+
+% Save figure as PDF
+exportgraphics(fig,'figures/IRvsNFD.pdf', ...
     'ContentType','vector');
 
 %% Time trend in years

@@ -4,8 +4,6 @@
 % Warning : this file is generated automatically by Dynare
 %           from model file (.mod)
 
-clearvars -global
-clear_persistent_variables(fileparts(which('dynare')), false)
 tic0 = tic;
 % Define global variables.
 global M_ options_ oo_ estim_params_ bayestopt_ dataset_ dataset_info estimation_info
@@ -469,11 +467,18 @@ M_.params(3) = 0.42;
 rho = M_.params(3);
 M_.params(4) = 0.0129;
 sigma_tfp = M_.params(4);
-M_.params(6) = 0.742;
-psi_2 = M_.params(6);
-M_.params(10) = 0.7442;
+kyss = alpha/(r_bar+delta);
+yhss = kyss^(alpha/(1-alpha));
+hss  = ((1-alpha)*yhss)^(1/(omega-1));
+yss  = yhss*hss;
+mean_debt = -0.1963;
+phi_hat   = 4.5305;
+gamma_hat = 3.1044;
+M_.params(10) = yss*mean_debt;
 d_bar = M_.params(10);
-M_.params(11) = 0.5;
+M_.params(6) = phi_hat/(yss*100)*exp(mean_debt*gamma_hat);
+psi_2 = M_.params(6);
+M_.params(11) = gamma_hat/yss;
 eta = M_.params(11);
 display_static_residuals(M_, options_, oo_);
 oo_.dr.eigval = check(M_,options_,oo_);

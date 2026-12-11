@@ -1,6 +1,11 @@
 clear; close all; clc;
+savefigs = 1;
 
-dynare SGU_2003.mod
+% Select calibration: 'Canada' or 'Korea'
+calibration = 'Korea';
+
+% Run Dynare with selected calibration
+eval(['dynare SGU_2003.mod -DCALIBRATION="' calibration '" noclearall']);
 
 %% Evaluate policy functions
 
@@ -16,7 +21,7 @@ dgrid = linspace(d_bar-1, d_bar+1, ngrid);
 
 % Allocate arrays for policy functions
 pol1 = zeros(M_.endo_nbr, ngrid);
-pol3 = zeros(M_.endo_nbr, ngrid);
+pol2 = zeros(M_.endo_nbr, ngrid);
 
 % Zero current-period innovation
 shock = zeros(1, M_.exo_nbr);
@@ -47,69 +52,104 @@ end
 
 %% Plot policy functions
 
-figure;
+fig = figure('Color','w','Units','inches', ...
+    'Position',[1 1 5.5 1.8]);
 
-tiledlayout(2,2);
+tl = tiledlayout(1,4, ...
+    'TileSpacing','compact', ...
+    'Padding','compact');
 
 % Consumption
-nexttile;
-plot(dgrid, pol1(c_pos,:), '--', ...
-     dgrid, pol2(c_pos,:), '-', ...
-     'LineWidth', 1.5);
-ylabel('Consumption');
-xlabel('Lagged foreign debt');
-grid on;
+ax(1) = nexttile;
+h = plot(dgrid, pol1(c_pos,:), '--', ...
+         dgrid, pol2(c_pos,:), '-', ...
+         'LineWidth',1.5);
+title('Consumption');
 
 % Investment
-nexttile;
+ax(2) = nexttile;
 plot(dgrid, pol1(i_pos,:), '--', ...
      dgrid, pol2(i_pos,:), '-', ...
-     'LineWidth', 1.5);
-ylabel('Investment');
-xlabel('Lagged foreign debt');
-grid on;
+     'LineWidth',1.5);
+title('Investment');
 
 % Foreign debt
-nexttile;
+ax(3) = nexttile;
 plot(dgrid, pol1(d_pos,:), '--', ...
      dgrid, pol2(d_pos,:), '-', ...
      dgrid, dgrid, ':k', ...
-     'LineWidth', 1.5);
-ylabel('Current foreign debt');
-xlabel('Lagged foreign debt');
-grid on;
+     'LineWidth',1.5);
+title('Current debt');
 
 % Domestic interest rate
-nexttile;
+ax(4) = nexttile;
 plot(dgrid, 100*pol1(r_pos,:), '--', ...
      dgrid, 100*pol2(r_pos,:), '-', ...
-     'LineWidth', 1.5);
-ylabel('Domestic interest rate (%)');
-xlabel('Lagged foreign debt');
-grid on;
+     'LineWidth',1.5);
+title('Domestic rate (%)');
 
-legend('First order', 'Second order', ...
-    'Location', 'best');
+% Common axes formatting
+set(ax,'FontSize',9, ...
+       'FontName','Helvetica', ...
+       'TitleFontSizeMultiplier',1.1, ...
+       'TitleFontWeight','normal', ...
+       'LineWidth',0.75, ...
+       'TickDir','out', ...
+       'TickLength',[0.015 0.015], ...
+       'GridAlpha',0.15, ...
+       'XGrid','on', ...
+       'YGrid','on', ...
+       'Box','on');
 
-% Figure dimensions
-set(gcf,'Units','inches','Position',[1 1 6.5 3.5]);
+% Common horizontal axis limits and ticks
+linkaxes(ax,'x');
+xlim(ax(1),[min(dgrid),max(dgrid)]);
+set(ax,'XTick',-2:1:0);
 
-% Save figure as pdf
-exportgraphics(gcf,'figures/SGU_2003_pfs.pdf', ...
-    'ContentType','vector');
+% Shared horizontal axis label
+xlabel(tl,'Lagged debt','FontSize',10);
+
+% Common legend
+lgd = legend(h,{'First order','Second order'}, ...
+    'Orientation','horizontal', ...
+    'FontSize',9, ...
+    'Box','off');
+
+lgd.ItemTokenSize = [20 10];
+lgd.Layout.Tile = 'north';
+
+% Save figure as PDF
+if savefigs
+    exportgraphics(fig, ...
+        ['figures/SGU_2003_pfs_',calibration,'.pdf'], ...
+        'ContentType','vector');
+end
 
 %% Compute impulse response functions
 
 % Simulation horizon
-T = 40;
+T = 11;
 
-% Initial conditions: deterministic steady state
-y0 = oo_.steady_state;% Set initial net foreign debt to zero
-d0 = 0;
-y0(d_pos) = d0;
+% Deterministic steady state
+y0 = oo_.steady_state;
+
+% Initial conditions
+y_init = y0;
+
+% Initial net foreign debt-to-annualized-GDP ratio
+debt_init = -0.3752;  % Korea, 2026Q1
+
+% Convert initial debt to model units
+d0 = yss*debt_init;
+y_init(d_pos) = d0;
 
 % Set initial domestic interest rate consistent with debt
-y0(r_pos) = r_bar + psi_2*(exp(d0-d_bar)-1);
+if abs(eta) < 1e-8
+    y_init(r_pos) = r_bar + psi_2*(d0-d_bar);
+else
+    y_init(r_pos) = r_bar + ...
+        (psi_2/eta)*expm1(eta*(d0-d_bar));
+end
 
 % Construct innovation sequences
 shock0 = zeros(T,M_.exo_nbr);
@@ -119,12 +159,12 @@ shock1 = shock0;
 shock1(1,1) = sqrt(M_.Sigma_e(1,1));
 
 % First-order approximation
-base1 = simult_(M_,options1,y0,dr1,shock0,1);
-sim1  = simult_(M_,options1,y0,dr1,shock1,1);
+base1 = simult_(M_,options1,y_init,dr1,shock0,1);
+sim1  = simult_(M_,options1,y_init,dr1,shock1,1);
 
 % Second-order approximation
-base2 = simult_(M_,options2,y0,dr2,shock0,2);
-sim2  = simult_(M_,options2,y0,dr2,shock1,2);
+base2 = simult_(M_,options2,y_init,dr2,shock0,2);
+sim2  = simult_(M_,options2,y_init,dr2,shock1,2);
 
 % Compute deviations from baseline paths
 % Retain only simulated periods (exclude initial conditions)
@@ -136,76 +176,77 @@ t = 0:T-1;
 
 %% Plot impulse response functions
 
-figure('Color','w');
+fig = figure('Color','w','Units','inches', ...
+    'Position',[1 1 5.5 1.6]);
 
-tiledlayout(2,2);
+tl = tiledlayout(1,4, ...
+    'TileSpacing','compact', ...
+    'Padding','compact');
 
 % Consumption (% deviation)
-nexttile;
-plot(t,100*irf1(c_pos,:)/y0(c_pos),'--', ...
-     t,100*irf2(c_pos,:)/y0(c_pos),'-', ...
-     'LineWidth',1.5);
-title('Consumption');
-ylabel('Percent deviation');
-xlabel('Period');
-yline(0,':k');
-grid on;
-box on;
+ax(1) = nexttile;
+h = plot(t,100*irf1(c_pos,:)/y0(c_pos),'--', ...
+         t,100*irf2(c_pos,:)/y0(c_pos),'-', ...
+         'LineWidth',1.5);
+title('Consumption (%)');
 
 % Investment (% deviation)
-nexttile;
+ax(2) = nexttile;
 plot(t,100*irf1(i_pos,:)/y0(i_pos),'--', ...
      t,100*irf2(i_pos,:)/y0(i_pos),'-', ...
      'LineWidth',1.5);
-title('Investment');
-ylabel('Percent deviation');
-xlabel('Period');
-yline(0,':k');
-grid on;
-box on;
+title('Investment (%)');
 
-% Debt (% deviation from steady state)
-nexttile;
-plot(t,100*irf1(d_pos,:)/d_bar,'--', ...
-     t,100*irf2(d_pos,:)/d_bar,'-', ...
+% Net foreign debt (% of steady-state annualized GDP)
+ax(3) = nexttile;
+plot(t,100*irf1(d_pos,:)/(4*yss),'--', ...
+     t,100*irf2(d_pos,:)/(4*yss),'-', ...
      'LineWidth',1.5);
-title('Debt');
-ylabel('Percent deviation');
-xlabel('Period');
-yline(0,':k');
-grid on;
-box on;
+title('Debt (% of GDP)');
 
-% Domestic interest rate (percentage point deviation)
-nexttile;
+% Domestic interest rate (pp deviation)
+ax(4) = nexttile;
 plot(t,100*irf1(r_pos,:),'--', ...
      t,100*irf2(r_pos,:),'-', ...
      'LineWidth',1.5);
-title('Domestic Interest Rate');
-ylabel('Percentage point deviation');
-xlabel('Period');
-yline(0,':k');
-grid on;
-box on;
+title('Domestic rate (pp)');
+
+% Common axes formatting
+set(ax,'FontSize',9, ...
+       'FontName','Helvetica', ...
+       'TitleFontSizeMultiplier',1.1, ...
+       'TitleFontWeight','normal', ...
+       'LineWidth',0.75, ...
+       'TickDir','out', ...
+       'TickLength',[0.015 0.015], ...
+       'GridAlpha',0.15, ...
+       'XGrid','on', ...
+       'YGrid','on', ...
+       'Box','on');
+
+% Zero reference lines
+for j = 1:numel(ax)
+    yline(ax(j),0,':k', ...
+        'LineWidth',0.75, ...
+        'HandleVisibility','off');
+end
+
+% Common horizontal axis limits
+linkaxes(ax,'x');
+xlim(ax(1),[min(t),max(t)]);
 
 % Common legend
-lgd = legend('First order','Second order', ...
-    'Orientation','horizontal');
-lgd.Layout.Tile = 'south';
-ylabel('Percentage point deviation');
-xlabel('Period');
-yline(0,':k');
-grid on;
-box on;
+lgd = legend(h,{'First order','Second order'}, ...
+    'Orientation','horizontal', ...
+    'FontSize',9, ...
+    'Box','off');
 
-% Common legend
-lgd = legend('First order','Second order', ...
-    'Orientation','horizontal');
-lgd.Layout.Tile = 'south';
+lgd.ItemTokenSize = [20 10];
+lgd.Layout.Tile = 'north';
 
-% Figure dimensions
-set(gcf,'Units','inches','Position',[1 1 6.5 3.5]);
-
-% Save figure as pdf
-exportgraphics(gcf,'figures/SGU_2003_irfs.pdf', ...
-    'ContentType','vector');
+% Save figure as PDF
+if savefigs
+    exportgraphics(fig, ...
+        ['figures/SGU_2003_irfs_',calibration,'.pdf'], ...
+        'ContentType','vector');
+end
