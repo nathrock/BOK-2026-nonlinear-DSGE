@@ -32,7 +32,7 @@ varexo eps_A eps_sigma eps_Gov;
 // 2. Calibration (quarterly)
 //---------------------------------------------------------------------
 parameters beta delta alpha alpha_e alpha_h psi chi v mu sigma_ss
-    rho_A rho_sigma rho_Gov gov_share L_ss omega_ss spread_ss;
+    rho_A rho_sigma rho_Gov gov_share L_ss omega_ss spread_ss Gov_ss;
 beta = 0.99;
 delta = 0.025;
 alpha = 0.35;
@@ -109,7 +109,7 @@ model;
     // Shock processes. Risk innovation at t changes dispersion of t+1 returns.
     log(A) = rho_A*log(A(-1))+eps_A;
     log(sigma/sigma_ss) = rho_sigma*log(sigma(-1)/sigma_ss)+eps_sigma;
-    log(Gov/steady_state(Gov)) = rho_Gov*log(Gov(-1)/steady_state(Gov))+eps_Gov;
+    log(Gov/Gov_ss) = rho_Gov*log(Gov(-1)/Gov_ss)+eps_Gov;
 
     // Interest rates and spreads (gross quarterly rates; no nominal rates).
     // Z is the realized state-contingent contractual rate for nondefaulting firms.
@@ -142,7 +142,8 @@ steady_state_model;
     I = delta*K;
     AC = 0;
     rentK = 0;
-    Gov = gov_share*Y;
+    Gov_ss = gov_share*Y;
+    Gov = Gov_ss;
     w = alpha_h*Y/L;
     We = alpha_e*Y;
     omegabar = omega_ss;
@@ -182,9 +183,12 @@ shocks;
 //    var eps_Gov; stderr 0.01;
 end;
 
-// First order isolates the financial accelerator and risk-shock mechanism.
-// For nonlinear risk corrections, try order=2 or order=3 with pruning after
-// verifying determinacy and solution quality. Local solutions do not enforce
-// global feasibility (positive debt, cutoff, and Gamma_prime-mu*G_prime).
-stoch_simul(order=1,irf=40) sigma capital_spread I Q N Y;
-// stoch_simul(order=3,pruning,irf=40) Y C I Q N capital_spread default_annual;
+// First-order approximation
+stoch_simul(order=1, irf=0, nograph, noprint);
+dr1 = oo_.dr;
+options1 = options_;
+
+// Second-order approximation
+stoch_simul(order=2, pruning, irf=0, nograph, noprint);
+dr2 = oo_.dr;
+options2 = options_;

@@ -1,7 +1,7 @@
 function [residual, T_order, T] = dynamic_resid(y, x, params, steady_state, T_order, T)
 if nargin < 6
     T_order = -1;
-    T = NaN(8, 1);
+    T = NaN(12, 1);
 end
 [T_order, T] = BGG_1999_flexprice.dynamic_resid_tt(y, x, params, steady_state, T_order, T);
 residual = NaN(35, 1);
@@ -19,7 +19,7 @@ residual = NaN(35, 1);
     residual(12) = (y(49)) - (normcdf(T(7)-y(23),0,1));
     residual(13) = (y(50)) - (y(49)+y(47)*(1-y(48)));
     residual(14) = (y(51)) - (1-y(48));
-    residual(15) = (y(52)) - (T(8)/y(23));
+    residual(15) = (y(52)) - (T(12)/y(23));
     residual(16) = (y(53)) - (y(51)/(y(51)-y(52)*params(9)));
     residual(17) = (y(55)) - (y(7)*y(9)-y(19));
     residual(18) = (y(7)*y(9)*y(43)*(y(50)-y(49)*params(9))) - (y(55)*y(11));
@@ -30,8 +30,8 @@ residual = NaN(35, 1);
     residual(23) = (y(37)) - (y(56)*(1-params(8)));
     residual(24) = (y(41)) - (y(62)+y(60)+y(45)+y(36)+y(37)+y(59));
     residual(25) = (log(y(57))) - (params(11)*log(y(22))+x(1));
-    residual(26) = (log(y(58)/params(10))) - (params(12)*log(y(23)/params(10))+x(2));
-    residual(27) = (log(y(59)/(steady_state(24)))) - (params(13)*log(y(24)/(steady_state(24)))+x(3));
+    residual(26) = (log(T(8))) - (params(12)*log(T(9))+x(2));
+    residual(27) = (log(T(10))) - (params(13)*log(T(11))+x(3));
     residual(28) = (y(64)) - (y(7)*y(9)*y(43)*y(47)/y(55));
     residual(29) = (y(65)) - (y(64)-y(11));
     residual(30) = (y(68)) - (y(62)/y(55));
