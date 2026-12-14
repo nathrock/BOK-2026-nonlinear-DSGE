@@ -103,6 +103,10 @@ g1_v(68)=(-(y(78)*(y(85)-params(9)*y(84))/y(46)-1));
 g1_v(69)=(-((1-y(85))/y(46)+y(88)*(y(85)-params(9)*y(84))/y(46)));
 g1_v(70)=(-(y(88)*y(78)*(-params(9))/y(46)));
 g1_v(71)=(-((-(params(1)*y(46)))/(y(71)*y(71))));
+    if ~isoctave && matlab_ver_less_than('9.8')
+        sparse_rowval = double(sparse_rowval);
+        sparse_colval = double(sparse_colval);
+    end
     g1 = sparse(sparse_rowval, sparse_colval, g1_v, 18, 54);
 end
 end

@@ -1,23 +1,23 @@
-Starting Dynare (version 7.1).
+Starting Dynare (version 6.4).
 Calling Dynare with arguments: noclearall
-Starting preprocessing of the model file ...
-Found 35 equation(s).
-Evaluating expressions...
-Computing static model derivatives (order 1).
-Normalizing the static model...
-Finding the optimal block decomposition of the static model...
-5 block(s) found:
-  4 recursive block(s) and 1 simultaneous block(s).
-  the largest simultaneous block has 24 equation(s)
-                                 and 24 feedback variable(s).
-Computing dynamic model derivatives (order 2).
-Normalizing the dynamic model...
-Finding the optimal block decomposition of the dynamic model...
-5 block(s) found:
-  4 recursive block(s) and 1 simultaneous block(s).
-  the largest simultaneous block has 24 equation(s)
-                                 and 18 feedback variable(s).
-Preprocessing completed.
+Starting preprocessing of the model file ... 
+Found 35 equation(s). 
+Evaluating expressions... 
+Computing static model derivatives (order 1). 
+Normalizing the static model... 
+Finding the optimal block decomposition of the static model... 
+5 block(s) found: 
+  4 recursive block(s) and 1 simultaneous block(s). 
+  the largest simultaneous block has 24 equation(s) 
+                                 and 24 feedback variable(s). 
+Computing dynamic model derivatives (order 2). 
+Normalizing the dynamic model... 
+Finding the optimal block decomposition of the dynamic model... 
+5 block(s) found: 
+  4 recursive block(s) and 1 simultaneous block(s). 
+  the largest simultaneous block has 24 equation(s) 
+                                 and 18 feedback variable(s). 
+Preprocessing completed. 
 Preprocessing time: 0h00m00s.
 [Warning: Some of the parameters have no value (Gov_ss) when using steady. If these parameters are not
 initialized in a steadystate file or a steady_state_model-block, Dynare may not be able to solve the model.
@@ -104,21 +104,21 @@ Equation number 35: leverage          :       0.000000
 
 EIGENVALUES:
          Modulus             Real        Imaginary
-       1.499e-16       -1.499e-16                0
-       7.188e-16       -7.188e-16                0
+       2.904e-16       -2.904e-16                0
+       6.656e-16       -6.656e-16                0
              0.9              0.9                0
           0.9374           0.9374                0
             0.95             0.95                0
             0.95             0.95                0
           0.9724           0.9724                0
            1.064            1.064                0
-       3.315e+15       -3.315e+15                0
-       1.949e+17       -1.949e+17                0
-       3.663e+17       -3.663e+17                0
-       1.246e+18        1.246e+18                0
+       4.551e+16       -4.551e+16                0
+       6.898e+17       -6.898e+17                0
+       2.005e+19       -2.005e+19                0
+             Inf              Inf                0
 
-There are 5 eigenvalue(s) larger than 1 in modulus for 5 forward-looking variable(s).
-The order and rank conditions are verified.
+There are 5 eigenvalue(s) larger than 1 in modulus for 5 forward-looking variable(s)
+The rank condition is verified.
 
 MODEL_DIAGNOSTICS:  No obvious problems with this mod-file were detected.
 Total computing time : 0h00m00s

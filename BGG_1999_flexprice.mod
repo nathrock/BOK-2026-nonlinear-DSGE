@@ -178,8 +178,8 @@ model_diagnostics;
 // 5. Stochastic solution
 //---------------------------------------------------------------------
 shocks;
+    var eps_A; stderr 0.01;
     var eps_sigma; stderr 0.05;
-//    var eps_A; stderr 0.01;
 //    var eps_Gov; stderr 0.01;
 end;
 

@@ -1,10 +1,24 @@
-function [residual, T_order, T] = static_resid(y, x, params, T_order, T)
-if nargin < 5
-    T_order = -1;
-    T = NaN(8, 1);
+function residual = static_resid(T, y, x, params, T_flag)
+% function residual = static_resid(T, y, x, params, T_flag)
+%
+% File created by Dynare Preprocessor from .mod file
+%
+% Inputs:
+%   T         [#temp variables by 1]  double   vector of temporary terms to be filled by function
+%   y         [M_.endo_nbr by 1]      double   vector of endogenous variables in declaration order
+%   x         [M_.exo_nbr by 1]       double   vector of exogenous variables in declaration order
+%   params    [M_.param_nbr by 1]     double   vector of parameter values in declaration order
+%                                              to evaluate the model
+%   T_flag    boolean                 boolean  flag saying whether or not to calculate temporary terms
+%
+% Output:
+%   residual
+%
+
+if T_flag
+    T = BGG_1999_flexprice.static_resid_tt(T, y, x, params);
 end
-[T_order, T] = BGG_1999_flexprice.static_resid_tt(y, x, params, T_order, T);
-residual = NaN(35, 1);
+residual = zeros(35, 1);
     residual(1) = (1/y(1)) - (params(1)*y(11)/y(1));
     residual(2) = (y(4)) - (y(1)*params(6)/(1-y(3)));
     residual(3) = (y(6)) - (T(4)*T(5));
@@ -40,4 +54,5 @@ residual = NaN(35, 1);
     residual(33) = (y(32)) - (y(8)/y(11));
     residual(34) = (y(34)) - (1-(1-y(13))^4);
     residual(35) = (y(35)) - (y(20)/(y(7)*y(9)));
+
 end

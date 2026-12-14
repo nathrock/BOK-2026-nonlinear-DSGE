@@ -114,6 +114,10 @@ g1_v(80)=(-params(4));
 g1_v(81)=(-(params(3)/y(7)/y(9)));
 g1_v(82)=1;
 g1_v(83)=1;
+    if ~isoctave && matlab_ver_less_than('9.8')
+        sparse_rowval = double(sparse_rowval);
+        sparse_colval = double(sparse_colval);
+    end
     g1 = sparse(sparse_rowval, sparse_colval, g1_v, 24, 24);
 end
 end
