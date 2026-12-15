@@ -1,0 +1,76 @@
+Starting Dynare (version 7.1).
+Calling Dynare with arguments: noclearall
+Starting preprocessing of the model file ...
+WARNING: Parameter(s) sigma_a sigma_xi  not used in the model
+Found 13 equation(s).
+Evaluating expressions...
+Computing static model derivatives (order 1).
+Normalizing the static model...
+Normalization failed with cutoff, trying symbolic normalization...
+Finding the optimal block decomposition of the static model...
+5 block(s) found:
+  4 recursive block(s) and 1 simultaneous block(s).
+  the largest simultaneous block has 9 equation(s)
+                                 and 9 feedback variable(s).
+Computing dynamic model derivatives (order 2).
+Normalizing the dynamic model...
+Normalization failed with cutoff, trying symbolic normalization...
+Finding the optimal block decomposition of the dynamic model...
+4 block(s) found:
+  3 recursive block(s) and 1 simultaneous block(s).
+  the largest simultaneous block has 10 equation(s)
+                                 and 10 feedback variable(s).
+Preprocessing completed.
+Preprocessing time: 0h00m00s.
+
+STEADY-STATE RESULTS:
+
+c      		 0.864604
+lambda 		 1.1566
+w      		 2.21834
+n      		 0.33278
+mu     		 0.00679107
+r      		 0.010101
+k      		 12.5122
+a      		 1
+y      		 1.11485
+invest 		 0.250243
+xi     		 0.059
+q      		 1
+slack  		 0
+
+
+Residuals of the static equations:
+Equation number  1: Marginal utility       :       0.000000
+Equation number  2: Labor supply           :       0.000000
+Equation number  3: Bond Euler equation    :       0.000000
+Equation number  4: Labor demand           :       0.000000
+Equation number  5: Investment optimality  :       0.000000
+Equation number  6: Capital Euler equation :       0.000000
+Equation number  7: Production             :       0.000000
+Equation number  8: Resource constraint    :       0.000000
+Equation number  9: Capital accumulation   :       0.000000
+Equation number 10: Collateral slack       :       0.000000
+Equation number 11: Collateral regime      :       0.000000
+Equation number 12: Productivity process   :       0.000000
+Equation number 13: Collateral process     :       0.000000
+
+
+
+EIGENVALUES:
+         Modulus             Real        Imaginary
+             0.9              0.9                0
+          0.9552           0.9552                0
+            0.98             0.98                0
+            1.07             1.07                0
+       1.614e+17        1.614e+17                0
+       4.203e+17        4.203e+17                0
+       2.504e+18       -2.504e+18                0
+       2.573e+18        2.573e+18                0
+        9.38e+19         9.38e+19                0
+
+There are 6 eigenvalue(s) larger than 1 in modulus for 6 forward-looking variable(s).
+The order and rank conditions are verified.
+
+Total computing time : 0h00m52s
+Note: 1 warning(s) encountered in the preprocessor

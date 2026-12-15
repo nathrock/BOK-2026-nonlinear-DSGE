@@ -1,0 +1,47 @@
+function [g1, T_order, T] = static_g1(y, x, params, sparse_rowval, sparse_colval, sparse_colptr, T_order, T)
+if nargin < 8
+    T_order = -1;
+    T = NaN(7, 1);
+end
+[T_order, T] = Sims_2017.static_g1_tt(y, x, params, T_order, T);
+g1_v = NaN(38, 1);
+g1_v(1)=(-((-1)/(y(1)*y(1))));
+g1_v(2)=(-1);
+g1_v(3)=1;
+g1_v(4)=(-y(3));
+g1_v(5)=1-params(1)*(1+y(6));
+g1_v(6)=(-y(2));
+g1_v(7)=1+y(5);
+g1_v(8)=y(4);
+g1_v(9)=params(5)*getPowerDeriv(y(4),params(6),1);
+g1_v(10)=(-((-((1-params(2))*y(9)))/(y(4)*y(4))));
+g1_v(11)=(-(T(4)*getPowerDeriv(y(4),1-params(2),1)));
+g1_v(12)=y(3);
+g1_v(13)=y(3);
+g1_v(14)=(-(params(1)*y(12)*y(11)));
+g1_v(15)=(-(y(2)*params(1)));
+g1_v(16)=(-(y(12)*(-(params(4)*(-y(10))/(y(7)*y(7))))));
+g1_v(17)=(-(params(1)*((-(params(2)*y(9)))/(y(7)*y(7))+y(12)*((y(7)*y(10)*params(4)*(-y(10))/(y(7)*y(7))-y(10)*params(4)*(y(10)/y(7)-params(3)))/(y(7)*y(7))-T(6)))));
+g1_v(18)=(-(T(5)*y(8)*getPowerDeriv(y(7),params(2),1)));
+g1_v(19)=1-(1-params(3)-(T(1)+y(7)*T(6)));
+g1_v(20)=(-(y(12)*y(11)));
+g1_v(21)=(-(T(3)*T(5)));
+g1_v(22)=1/y(8)-params(7)*1/y(8);
+g1_v(23)=(-((1-params(2))/y(4)));
+g1_v(24)=(-(params(1)*params(2)/y(7)));
+g1_v(25)=1;
+g1_v(26)=1;
+g1_v(27)=(-(y(12)*(-(params(4)*1/y(7)))));
+g1_v(28)=(-(params(1)*y(12)*((params(4)*(y(10)/y(7)-params(3))+y(10)*params(4)*1/y(7))/y(7)-T(7))));
+g1_v(29)=(-1);
+g1_v(30)=(-(1-y(7)*T(7)));
+g1_v(31)=(-(params(1)*y(5)*y(12)));
+g1_v(32)=(-(y(12)*y(7)));
+g1_v(33)=1/y(11)-params(8)*1/y(11);
+g1_v(34)=(-(1-params(4)*(y(10)/y(7)-params(3))));
+g1_v(35)=1-params(1)*(T(2)+y(5)*y(11));
+g1_v(36)=(-(y(7)*y(11)));
+g1_v(37)=1;
+g1_v(38)=1;
+g1 = sparse(sparse_rowval, sparse_colval, g1_v, 13, 13);
+end
