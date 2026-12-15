@@ -1,0 +1,105 @@
+Starting Dynare (version 7.1).
+Calling Dynare with arguments: -DSOLUTION=3 -DSHOCKSIZE=-3 -DHORIZON=10 noclearall
+Starting preprocessing of the model file ...
+Found 30 equation(s).
+Evaluating expressions...
+Computing static model derivatives (order 1).
+Normalizing the static model...
+Finding the optimal block decomposition of the static model...
+16 block(s) found:
+  14 recursive block(s) and 2 simultaneous block(s).
+  the largest simultaneous block has 5 equation(s)
+                                 and 5 feedback variable(s).
+Computing dynamic model derivatives (order 2).
+Normalizing the dynamic model...
+Finding the optimal block decomposition of the dynamic model...
+4 block(s) found:
+  3 recursive block(s) and 1 simultaneous block(s).
+  the largest simultaneous block has 16 equation(s)
+                                 and 12 feedback variable(s).
+Preprocessing completed.
+Preprocessing time: 0h00m00s.
+
+STEADY-STATE RESULTS:
+
+cc  		 268.193
+ii  		 67.1918
+ll  		 18.4139
+lmb 		 3.75881e-05
+lmc 		 4.34518e-08
+mu  		 0.001156
+rk  		 0.174705
+rr  		 1.0857
+ww  		 13.7438
+ya  		 393.127
+yy  		 436.788
+wk  		 76.5288
+qq  		 1
+kk  		 763.543
+bb  		 -75.5879
+vv  		 42.4796
+sa  		 0
+sp  		 0
+sr  		 0
+brc 		 0
+lev 		 -0.2
+bby 		 -0.192273
+ccy 		 0.682204
+iiy 		 0.170916
+tb  		 12.5251
+tby 		 0.0318601
+ca  		 0
+cay 		 0
+gvt 		 45.2173
+sv  		 67.1918
+
+
+Residuals of the static equations:
+Equation number  1: Resource constraint              :       0.000000
+Equation number  2: Bond Euler equation              :       0.000000
+Equation number  3: Capital Euler equation           :       0.000000
+Equation number  4: Marginal utility of consumption  :       0.000000
+Equation number  5: Labor supply                     :       0.000000
+Equation number  6: Investment                       :       0.000000
+Equation number  7: Labor demand                     :       0.000000
+Equation number  8: Marginal product of capital      :       0.000000
+Equation number  9: Intermediate input demand        :       0.000000
+Equation number 10: Normalized multiplier            :       0.000000
+Equation number 11: Collateral slack (scaled by GDP) :       0.000000
+Equation number 12: Collateral regime                :       0.000000
+Equation number 13: rr                               :       0.000000
+Equation number 14: yy                               :       0.000000
+Equation number 15: ya                               :       0.000000
+Equation number 16: wk                               :       0.000000
+Equation number 17: qq                               :       0.000000
+Equation number 18: gvt                              :       0.000000
+Equation number 19: lev                              :       0.000000
+Equation number 20: bby                              :       0.000000
+Equation number 21: ccy                              :       0.000000
+Equation number 22: iiy                              :       0.000000
+Equation number 23: tb                               :       0.000000
+Equation number 24: tby                              :       0.000000
+Equation number 25: ca                               :       0.000000
+Equation number 26: cay                              :       0.000000
+Equation number 27: sv                               :       0.000000
+Equation number 28: sa                               :       0.000000
+Equation number 29: sp                               :       0.000000
+Equation number 30: sr                               :       0.000000
+
+
+
+EIGENVALUES:
+         Modulus             Real        Imaginary
+          0.4074          -0.4074                0
+          0.5545           0.5545                0
+          0.5545           0.5545                0
+          0.7371           0.7371                0
+          0.9438           0.9438                0
+           1.154            1.154                0
+           6.661            6.661                0
+       1.181e+13        1.181e+13                0
+
+There are 3 eigenvalue(s) larger than 1 in modulus for 3 forward-looking variable(s).
+The order and rank conditions are verified.
+
+Total computing time : 0h00m01s
